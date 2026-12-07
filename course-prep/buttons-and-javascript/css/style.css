@@ -1,0 +1,28 @@
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0px;
+    font-family: sans-serif;
+    text-align: center;
+    padding: 25px;
+    background-color: lightyellow;
+}
+img {
+    width: 100%;
+    object-fit: cover;
+}
+
+button {
+    border: none;
+    background-color: navy;
+    color: white;
+    padding: 12px 24px;
+    border: 2px solid navy;
+    cursor: pointer;
+    transition: background-color 0.5s;
+}
+button:hover {
+    background-color: transparent;
+    color: navy;
+}

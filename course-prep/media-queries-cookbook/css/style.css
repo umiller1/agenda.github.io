@@ -1,0 +1,240 @@
+* {
+    box-sizing: border-box;
+    margin: 0px;
+}
+body {
+    font-family: sans-serif;
+}
+img {
+    width: 100%;
+    object-fit: cover;
+}
+a {
+    color: #111;
+    text-decoration: none;
+}
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: #b60040;
+    color: #fff;
+}
+
+/* Page Layouts */
+.sc {
+    width: 80%;
+    max-width: 1200px;
+    margin: 0px auto;
+}
+
+/* Header & Footer */
+#header {
+    background-color: #b8ff55;
+    padding: 12px 0px;
+}
+/*
+    Both #nav and .sbs use flexbox to create side-by-side layouts. This is
+    done by applying display: flex;. 
+    
+    By default, the flex-direction is set to row, causing each child of #nav
+    and each child of .sbs to visually sit side-by-side.
+
+    This also means that currently, justify-content is aligning items along the
+    x-axis, while align-items is aligning them on the y-axis. This is due to the
+    flex-direction being set to row.
+
+    This is important to remember, because the way you get something 
+    side-by-side is often the way you get them to stack in responsiveness. A
+    motto you can go by in regards to this is: how you got them, is how you'll 
+    lose them.
+*/
+#header #nav,
+#nav .sbs {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+#nav .logo {
+    font-weight: 600;
+    font-size: 1.5rem;
+    margin-right: auto;
+}
+
+#footer {
+    background-color: #111;
+    color: #fff;
+    padding: 24px 0px;
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* Main Content */
+h1 {
+    font-size: 4rem;
+    margin-bottom: 25px;
+}
+
+#main {
+    margin: 25px auto;
+}
+
+/* Gallery */
+/* 
+    .gallery is using CSS Grid to get content side-by-side. This is done by 
+    using both display: grid; and grid-template-columns: 1fr 1fr 1fr 1fr;.
+
+    The amount of values in grid-template-columns indicates the amount of
+    columns the grid will have, along with their sizing. Fr is a unit short for
+    fraction, meaning each column is 1 fraction of the remaining available space 
+    in the grid container, which is .gallery. That means all four columns are
+    equally sized.
+
+    grid-auto-rows: 30vh; is setting the height of each automatically generated
+    row. VH is a unit that stands for viewport height. So, the rows will be
+    30% of the user's browser window (viewport).
+
+    The same motto applies here as well if you wanted to reduce the amount of
+    columns in a grid or make everything stack: How you got them, is how you'll
+    lose them.
+*/
+#main .gallery {
+    margin-top: 50px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-auto-rows: 30vh;
+    gap: 25px;
+}
+/*
+    This rule ensures that the images themselves conform to the height of their
+    grid cells.
+*/
+#main .gallery img {
+    height: 100%;
+}
+
+/* Media Queries */
+/* Tablet Breakpoint */
+/*
+    This media query is created for smaller tablet devices. It targets any
+    screens(viewports) at or below a width of 900px. Any CSS rules inside of
+    this media query will get applied to screens that meet that condition.
+*/
+@media screen and (max-width: 900px) {
+    /*
+        flex-wrap: wrap; enables children inside of #nav to wrap when there is 
+        not enough space for them in a row. This means .logo and both divs with
+        the .sbs class will wrap if they cannot fit on a row together.
+
+        Notice how we did not have to reactivate flexbox in the media query. This
+        is because media queries build on top of what already exists in your
+        CSS. The existing CSS before it does not stop working at the conditions
+        set for the media query unless you change them using code in the media
+        query.
+    */
+    #header #nav {
+        flex-wrap: wrap;
+    }
+    /*
+        flex: 100%; allows .buttons to take up 100% of the available width of a
+        flex line on its own. You can think of flex lines as rows in a flexbox.
+
+        Because flex-wrap: wrap; is active on its parent, .buttons will move
+        onto its own row.
+        
+        justify-content: space-between; is distributing all of the available 
+        space left over inside of .buttons between each of its children.
+    */
+    #nav .buttons {
+        flex: 100%;
+        justify-content: space-between;
+    }
+    /*
+        We're using grid-template-columns to reduce the amount of columns in
+        .gallery from four to three.
+    */
+    #main .gallery {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+}
+
+/* Mobile Breakpoint */
+/*
+    This media query is created for mobile devices. It targets any
+    screens (viewports) at or below a width of 700px. Any CSS rules inside of
+    this media query will get applied to screens that meet that condition.
+
+    It's also important to note that, any styles from the above media query will
+    also carry over. This is because devices under 700px still meet the
+    requirements for the media query's condition above.
+*/
+@media screen and (max-width: 700px) {
+    /*
+        flex-direction: column; is going to change the flow of our flexbox to
+        vertical, causing all of the children in #nav to stack.
+
+        flex-wrap: wrap; is still active but will have little visual effect
+        since it now works to wrap vertical content into the next column, rather
+        than wrap horizontal content into the next row. Without a fixed height, 
+        #nav can keep growing to accommodate its children, making the flex-wrap 
+        applied in the previous media query inconsequential for this media 
+        query.
+    */
+    #header #nav {
+        flex-direction: column;
+    }
+    /*
+        This removes the automatic margin we applied to the right of .logo.
+        On desktop, that auto margin is working well to push .logo's siblings 
+        to the far right of #nav by taking up and distributing all the remaining
+        available space to the right of itself.
+    */
+    #nav .logo {
+        margin-right: 0px;
+    }
+    /*
+        justify-content: center; is going to center-align the .sbs divs inside
+        of #nav.
+    */
+    #nav .sbs {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    /* 
+        Adding this width allows .buttons specifically to have a set width of 
+        100% of #nav rather than a flexible width. This prevents the
+        justify-content: center; from allowing .buttons to have a width that
+        is based on its children's width.
+    */
+    #nav .buttons {
+        width: 100%;
+    }
+    /* 
+        Giving both .btn anchors a flex: 1; will allow them to take up equal
+        amounts of available spacing in their container, meaning both are 
+        relatively 50% each visually. Technically, they're equally sized but
+        not 50% due to any gap spacing and margin that's being accounted for
+        automatically by the flex.
+
+        Text-align: center; helps the inline text center itself within their
+        .btn parent.
+    */
+    #nav .btn {
+        flex: 1;
+        text-align: center;
+    }
+    h1 {
+        font-size: 2rem;
+    }
+    /* 
+        We can reduce the amount of columns in .gallery by reusing
+        grid-template-columns here but using one value instead of three or four.
+
+        grid-auto-rows: 40vh; will also be reused to increase the height of
+        automatically generated rows on mobile devices.
+    */
+    #main .gallery {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 40vh;
+    }
+}
