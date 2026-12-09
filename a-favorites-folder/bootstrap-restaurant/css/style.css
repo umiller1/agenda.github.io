@@ -1,9 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 * {
     margin: 0px;
     padding: 0px;
     box-sizing: border-box;
 }
+html {
+    scroll-behavior: smooth;
+}
+:root {
+    --main: #4f5dff;
+    --sec: #d4d7ff;
+    --acc: #ff9e4f;
+    --wht: #fefefe;
+    --blk: #111;
+}
 body {
-    background-color: #fefefe;
-    color: #111;
+    background-color: var(--wht);
+    color: var(--blk);
+    font-family: "Montserrat", sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.025em;
+}
+img {
+    width: 100%;
+    object-fit: cover;
+}
+a {
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.5s;
+    &:hover {
+        color: var(--blk);
+    }
+}
+.btn,
+button {
+    display: inline-block;
+    background-color: var(--main);
+    color: var(--wht);
+    padding: 12px 24px;
+    border: 2px solid var(--main);
+    border-radius: 0px;
+    transition: background-color 0.5s;
+    &:hover {
+        background-color: transparent;
+        color: #4f5dff;
+    }
+    &.close {
+        padding: 5px 12px;
+        aspect-ratio: 1 / 1;
+        font-weight: 600;
+    }
+}
+.logo {
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+}
+.container {
+    margin: 0px auto;
+}
+
+/* Header and Navigation */
+header {
+    display: grid;
+    grid-template-rows: max-content 1fr;
+    height: 100dvh;
+}
+header nav {
+    padding: 12px 0px;
+}
+header nav .container {
+    gap: 24px;
+}
+header .logo {
+    margin-right: auto;
+}
+header nav a:not(.btn) {
+    color: var(--main);
+    transition: transform 0.5s, text-shadow 0.5s;
+    &:hover {
+        transform: translateY(-5px);
+        text-shadow: 2px 2px 0px var(--acc);
+    }
+}
+header #hero {
+    background-image: url("../images/hero.jpg");
+    background-size: cover;
+    height: 100%;
+    color: var(--wht);
+    text-align: right;
+    font-size: 1.25rem;
+}
+header #hero h1 {
+    font-size: 3rem;
+}
+header #hero p {
+    margin: 12px 0px 24px;
+    max-width: 500px;
+}
+
+main {
+    margin: 40px 0px;
+}
+.menu-list,
+.menu-item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+.menu-list {
+    justify-content: space-between;
+}
+.menu-list > h2 {
+    flex: 100%;
+    margin: 0px;
+    margin-top: 24px;
+}
+.menu-item {
+    flex: 1;
+    height: 250px;
+}
+.menu-item .image-container {
+    flex: 1;
+    min-height: 0px;
+    height: 100%;
+    img {
+        height: 100%;
+    }
+}
+.menu-item .content {
+    flex: 2;
+}
+.menu-item p {
+    margin: 12px 0px 24px; 
+}
+main .buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 12px 0px 0px;
+    button {
+        padding: 6px 12px;
+        &.active {
+            background-color: var(--acc);
+            border-color: var(--acc);
+        }
+    }
+}
+
+@media screen and (max-width: 500px) {
+    
 }

@@ -13,14 +13,136 @@
         <link rel="stylesheet" href="css/style.css">
     </head>
     <body>
-        <header>
+        <header class="align-items-center">
             <nav>
-                <div class="container">
+                <div class="container d-flex align-items-center">
                     <a href="#" class="logo">VISAGE</a>
                     <a href="#">Menu</a>
+                    <a href="#">Reservations</a>
+                    <a href="#">Catering</a>
+                    <a href="#" class="btn">Order Onine</a>
                 </div>
             </nav>
+            <div id="hero" class="d-flex align-items-center">
+                <div class="content container d-flex flex-column align-items-end">
+                    <h1>An Art of Indulgence</h1>
+                    <p>
+                        Decadence never hurt anymone. Pray, bestow upon thyself
+                        a dining experience to be savoured.
+                    </p>
+                    <a href="#menu" class="btn">See Menu</a>
+                </div>
+            </div>
         </header>
+        <main>
+            <section class="container">
+                <h1 id="menu">Menu</h1>
+                <div class="buttons">
+                    <button class="filter active" data-category="all">
+                        All
+                    </button>
+                    <button class="filter" data-category="appetizer">
+                        Appetizers
+                    </button>
+                    <button class="filter" data-category="entree">
+                        Entrees
+                    </button>
+                    <button class="filter" data-category="dessert">
+                        Desserts
+                    </button>
+                </div>
+                <div class="menu-list" data-category="appetizer">
+                    <h2>Appetizers</h2>
+                    <div class="menu-item" data-category="appetizer">
+                        <div class="image-container">
+                            <img src="images/sandwich.jpg" alt="Delicious.">
+                        </div>
+                        <div class="content">
+                            <h3>Mini Medi Sandwiches (6)</h3>
+                            <p>
+                                Four bite-sized sandwiches filled with fresh 
+                                Mediterranean-inspired ingredients and flavorful
+                                spreads.
+                            </p>
+                            <h4>$12.00</h4>
+                        </div>
+                    </div>
+                    <div class="menu-item" data-category="appetizer">
+                        <div class="image-container">
+                            <img src="images/cone.jpg" alt="Delicious.">
+                        </div>
+                        <div class="content">
+                            <h3>Mozzy Cones (12)</h3>
+                            <p>
+                                Crispy cones filled with creamy mozzarella and 
+                                delicious savory flavors.
+                            </p>
+                            <h4>$5.00</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-list" data-category="entree">
+                    <h2>Entrees</h2>
+                    <div class="menu-item" data-category="entree">
+                        <div class="image-container">
+                            <img src="images/fish.jpg" alt="Delicious.">
+                        </div>
+                        <div class="content">
+                            <h3>Sweet Fish</h3>
+                            <p>
+                                A savory bite featuring fresh tomatoes and 
+                                crisp greens, paired with a delicious blend of 
+                                flavors.
+                            </p>
+                            <h4>$16.00</h4>
+                        </div>
+                    </div>
+                    <div class="menu-item" data-category="entree">
+                        <div class="image-container">
+                            <img src="images/steak.jpg" alt="Delicious.">
+                        </div>
+                        <div class="content">
+                            <h3>Mashy Steak</h3>
+                            <p>
+                                Tender, savory steak served with creamy mashed 
+                                potatoes.
+                            </p>
+                            <h4>$13.00</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-list" data-category="dessert">
+                    <h2>Desserts</h2>
+                    <div class="menu-item" data-category="dessert">
+                        <div class="image-container">
+                            <img src="images/pastry.jpg" alt="Delicious.">
+                        </div>
+                        <div class="content">
+                            <h3>Mini Very Berry Cake</h3>
+                            <p>
+                                A mini cake bursting with sweet berry flavors 
+                                and a light, fluffy texture.
+                            </p>
+                            <h4>$6.00</h4>
+                        </div>
+                    </div>
+                    <div class="menu-item" data-category="dessert">
+                        <div class="image-container">
+                            <img src="images/pastry-2.jpg" alt="Delicious.">
+                        </div>
+                        <div class="content">
+                            <h3>Incandescent Swirl Roll</h3>
+                            <p>
+                                A beautiful swirled dessert with a sweet, 
+                                irresistible flavor.
+                            </p>
+                            <h4>$12.00</h4>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <script src="js/main.js"></script>
         <script 
             type="module"
             src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
