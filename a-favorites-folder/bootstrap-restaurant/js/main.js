@@ -1,4 +1,3 @@
-
 let selectedCategory = "all";
 
 function filterMenu(category) {
@@ -23,12 +22,10 @@ function filterMenu(category) {
             button.classList.add("active");
         }
     });
-}
+};
 
 document.querySelectorAll(".filter").forEach(button => {
     button.addEventListener("click", function() {
         filterMenu(this.dataset.category);
     });
 });
-
-
