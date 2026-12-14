@@ -10,7 +10,7 @@ body {
     font-size: 1.125rem;
 }
 h1, h2 {
-    /* font-family: "Faculty Glyphic", sans-serif; */
+    font-family: "Faculty Glyphic", sans-serif;
     font-weight: 800;
 }
 h3, h4, h5, h6 {
@@ -208,19 +208,19 @@ footer {
         bottom: 24px;
         right: 5vw;
     }
-    .container button {
-        border: 0px;
-        padding: 4px;
-        font-size: 0.85rem;
-        background-color: #9ee8a5;
-        width: 30px;
-        aspect-ratio: 1 / 1;
-        cursor: pointer;
-        border-radius: 50%;
-        opacity: 0.2;
-        transition: opacity 0.25s;
-        &:hover {
-            opacity: 1;
-        }
+}
+button {
+    border: 0px;
+    padding: 4px;
+    font-size: 0.85rem;
+    background-color: #9ee8a5;
+    width: 30px;
+    aspect-ratio: 1 / 1;
+    cursor: pointer;
+    border-radius: 50%;
+    opacity: 0.2;
+    transition: opacity 0.25s;
+    &:hover {
+        opacity: 1;
     }
 }
